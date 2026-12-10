@@ -239,6 +239,36 @@ section{position:relative}
   .report{grid-template-columns:1fr}.wa-steps{display:none}
 }
 
+
+/* ---------- relatório ---------- */
+.rep{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:56px;align-items:center}
+.sheet{position:relative;background:#f6f7f9;color:#14171d;padding:26px 26px 22px;box-shadow:0 40px 90px rgba(0,0,0,.65),0 0 0 1px rgba(255,255,255,.06);transform:rotate(-1.6deg);max-width:470px;width:100%;justify-self:center;font-size:13px}
+.sheet .sh{display:flex;align-items:center;gap:12px;border-bottom:3px solid var(--red);padding-bottom:12px}
+.sheet .sh .lg{width:46px;height:46px;border-radius:50%;background:conic-gradient(from 210deg,var(--red),#5b0a10,var(--red));display:grid;place-items:center;color:#fff;font-family:var(--head);font-weight:800;font-size:19px}
+.sheet .sh b{font-family:var(--head);font-weight:800;font-size:22px;text-transform:uppercase;letter-spacing:.03em;display:block;line-height:1}
+.sheet .sh span{font-size:11px;color:#5b6270}
+.sheet .sh em{margin-left:auto;font-style:normal;font-family:var(--mono);font-size:10px;color:#fff;background:#14171d;padding:4px 7px}
+.sheet .row{display:grid;grid-template-columns:1fr 1fr;gap:8px 16px;margin:14px 0}
+.sheet .row div{font-size:11px;color:#5b6270}
+.sheet .row div b{display:block;color:#14171d;font-size:13px}
+.sheet .shots{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.sheet .shot{aspect-ratio:4/3;background:#0a0c10;position:relative;overflow:hidden}
+.sheet .shot svg{position:absolute;inset:0;width:100%;height:100%}
+.sheet .laudo{margin-top:14px;border-left:3px solid var(--red);padding:8px 12px;background:#eceef2;font-size:12.5px}
+.sheet .laudo b{font-family:var(--head);font-size:15px;text-transform:uppercase;letter-spacing:.04em;display:block}
+.sheet .ex{position:absolute;right:-8px;top:-14px;background:var(--ch1);color:#000;font-family:var(--mono);font-size:10.5px;font-weight:700;padding:4px 8px;transform:rotate(1.6deg)}
+.wa-bubble{position:absolute;left:-18px;bottom:-26px;background:#0f7a3d;color:#fff;padding:10px 14px;border-radius:14px 14px 14px 2px;font-size:13px;display:flex;gap:9px;align-items:center;box-shadow:0 14px 30px rgba(0,0,0,.5);transform:rotate(1.6deg)}
+.wa-bubble svg{width:22px;height:22px;flex:0 0 auto}
+.rep-flow{display:grid;gap:12px;margin:26px 0}
+.rep-flow>div{display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:start}
+.rep-flow .k{font-family:var(--head);font-weight:800;font-size:30px;color:var(--red);line-height:1}
+.rep-flow h3{font-size:21px;letter-spacing:.04em;margin-bottom:3px}
+.rep-flow p{color:var(--mut);font-size:15.5px}
+.rep-both{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.rep-both>div{border:1px solid var(--line2);background:var(--panel);padding:16px 18px}
+.rep-both b{display:block;font-family:var(--head);font-weight:800;font-size:20px;letter-spacing:.05em;text-transform:uppercase}
+.rep-both span{font-size:14.5px;color:var(--mut)}
+@media (max-width:900px){.rep{grid-template-columns:1fr;gap:60px}.rep-both{grid-template-columns:1fr}.wa-bubble{left:6px}}
 /* ---------- marca própria ---------- */
 .brandit{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
 .badge-demo{position:relative;border:1px solid var(--line2);background:linear-gradient(160deg,#141821,#0a0c10);padding:34px;aspect-ratio:4/3;display:grid;place-items:center;overflow:hidden}
@@ -377,6 +407,7 @@ footer .links a:hover{color:var(--ink)}
     <a class="logo" href="#" aria-label="KillerScope — início"><img src="assets/killerscope-logo.webp" alt="KillerScope" width="64" height="44"></a>
     <nav aria-label="Principal">
       <a href="#produtos">Produtos</a>
+      <a href="#relatorio">Relatório</a>
       <a href="#funcoes">Funções</a>
       <a href="#comparar">Comparar</a>
       <a href="#como">Como funciona</a>
@@ -622,6 +653,41 @@ footer .links a:hover{color:var(--ink)}
             </span>
           </div>
         </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= RELATÓRIO ================= -->
+<section class="band" id="relatorio" aria-labelledby="h-rep">
+  <div class="wrap rep">
+    <div class="reveal" style="position:relative">
+      <div class="sheet" role="img" aria-label="Exemplo ilustrativo de relatório de diagnóstico com logo da oficina, dados da moto, imagens dos sinais e laudo">
+        <span class="ex">EXEMPLO ILUSTRATIVO</span>
+        <div class="sh"><span class="lg">SO</span><div><b>Sua Oficina</b><span>Relatório de diagnóstico</span></div><em>PDF</em></div>
+        <div class="row">
+          <div>Cliente<b>Nome do cliente</b></div>
+          <div>Moto<b>Modelo e ano</b></div>
+          <div>Placa / km<b>— / —</b></div>
+          <div>Data<b>dd/mm/aaaa</b></div>
+        </div>
+        <div class="shots"><div class="shot"><svg viewBox="0 0 100 44" preserveAspectRatio="none"><path d="M0 30 L20 30 L22 6 L24 40 L30 22 L40 30 L100 30" fill="none" stroke="#ffd60a" stroke-width="2.2"/></svg></div><div class="shot"><svg viewBox="0 0 100 44" preserveAspectRatio="none"><path d="M0 20 Q10 0 20 20 T40 20 T60 20 T80 20 T100 20" fill="none" stroke="#22d3ee" stroke-width="2.2"/></svg></div><div class="shot"><svg viewBox="0 0 100 44" preserveAspectRatio="none"><path d="M0 12 L50 12 L52 40 L56 26 L100 12" fill="none" stroke="#e04cff" stroke-width="2.2"/></svg></div></div>
+        <div class="laudo"><b>Laudo</b>O que foi medido, o que o sinal mostra e o serviço recomendado.</div>
+      </div>
+      <div class="wa-bubble"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg> Enviado no WhatsApp do cliente</div>
+    </div>
+    <div class="reveal">
+      <p class="eyebrow">Relatório para o cliente</p>
+      <h2 id="h-rep" style="font-size:clamp(40px,5.6vw,68px);margin:14px 0 16px">O orçamento chega com prova.</h2>
+      <p style="color:var(--mut);font-size:18px">O cliente não entende de osciloscópio, mas entende uma imagem. Com o MOTOSCOPE V6 o diagnóstico vira um relatório que vai direto para o WhatsApp do cliente. No tablet e no PC.</p>
+      <div class="rep-flow">
+        <div><span class="k">01</span><div><h3>Capture</h3><p>Guarde as telas que mostram o defeito durante o diagnóstico.</p></div></div>
+        <div><span class="k">02</span><div><h3>Monte</h3><p>O relatório reúne as imagens do sinal. No PC, o PDF sai com a sua empresa, os dados da moto, os sinais e o seu laudo.</p></div></div>
+        <div><span class="k">03</span><div><h3>Envie</h3><p>O relatório vai para o WhatsApp do cliente. Você confere e envia.</p></div></div>
+      </div>
+      <div class="rep-both">
+        <div><b>Tablet · VTO2004</b><span>Relatório do diagnóstico enviado direto no WhatsApp do cliente, pelo próprio osciloscópio.</span></div>
+        <div><b>PC · STO1004</b><span>PDF com até 6 capturas. Fica salvo em Documentos, na pasta “relatorios motoscope v6”.</span></div>
       </div>
     </div>
   </div>
