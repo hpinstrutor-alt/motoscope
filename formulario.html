@@ -75,6 +75,12 @@
   .btn:active{transform:translateY(1px)}
   .btn[disabled]{filter:grayscale(.5) brightness(.7);cursor:default;box-shadow:none}
   .foot{color:var(--mut);font-size:11.5px;text-align:center;margin-top:18px;line-height:1.6}
+  .card{display:flex;align-items:center;gap:12px;background:#000;border:1px solid var(--line);border-radius:12px;padding:12px}
+  .card img,.card .ph{width:64px;height:64px;flex:0 0 auto;border-radius:6px;object-fit:contain}
+  .card .ph{display:flex;align-items:center;justify-content:center;background:#1c1c24;color:var(--mut);font-size:11px}
+  .card img[hidden]{display:none}
+  .card small{display:block;color:#fff;font-size:11px}.card i{font-style:normal;color:var(--ok)}
+  .card strong{display:block;font-size:18px;overflow-wrap:anywhere}
   /* sucesso */
   .done{display:none;text-align:center;padding:10px 4px}
   .done.show{display:block;animation:pop .35s ease}
@@ -101,7 +107,7 @@
     <form id="form">
       <div class="intro">
         Falta pouco pra deixar o osciloscópio com <strong>a cara da sua oficina</strong>.
-        Preencha abaixo e envie suas imagens — o resto é com a gente.
+        Digite o nome, escolha a foto e envie. <strong>Entra sozinho no seu app</strong>, sem esperar ninguém.
       </div>
 
       <div class="field req">
@@ -112,7 +118,7 @@
 
       <div class="field req">
         <label class="q" for="whats">Seu WhatsApp</label>
-        <p class="hint">Pra gente te avisar quando estiver pronto.</p>
+        <p class="hint">Só para o suporte falar com você, se precisar.</p>
         <input type="tel" id="whats" placeholder="(00) 00000-0000" autocomplete="tel" required>
       </div>
 
@@ -123,42 +129,33 @@
       </div>
 
       <div class="field req">
-        <label class="q"><span class="num">2</span>Foto da tela de abertura</label>
-        <p class="hint">A imagem que aparece ao abrir, ao lado da logo do MOTOSCOPE V6.</p>
+        <label class="q" for="f_avatar"><span class="num">2</span>Sua foto ou a logo da sua oficina</label>
+        <p class="hint">Aparece no topo do app, ao lado do seu nome.</p>
         <div class="up">
-          <input type="file" id="f_splash" accept="image/*" required>
-          <div class="drop" id="d_splash"><div class="thumb">＋</div><div class="txt"><b>Enviar imagem</b><span>Toque para escolher</span></div></div>
-        </div>
-      </div>
-
-      <div class="field req">
-        <label class="q"><span class="num">3</span>Foto ao lado do seu nome</label>
-        <p class="hint">Dentro do software, ao lado do nome que você escolheu. Pode ser <b>sua foto pessoal</b> ou a <b>logo da sua empresa</b>.</p>
-        <div class="up">
-          <input type="file" id="f_avatar" accept="image/*" required>
+          <input type="file" id="f_avatar" accept="image/*">
           <div class="drop" id="d_avatar"><div class="thumb">＋</div><div class="txt"><b>Enviar imagem</b><span>Toque para escolher</span></div></div>
         </div>
       </div>
 
-      <div class="field req">
-        <label class="q"><span class="num">4</span>Logo da sua empresa (marca d'água)</label>
-        <p class="hint">Usada como marca d'água na tela e nos relatórios.</p>
-        <div class="up">
-          <input type="file" id="f_wm" accept="image/*" required>
-          <div class="drop" id="d_wm"><div class="thumb">＋</div><div class="txt"><b>Enviar imagem</b><span>Toque para escolher</span></div></div>
+      <div class="field">
+        <label class="q">É assim que vai ficar no topo do app</label>
+        <div class="card" aria-live="polite">
+          <img id="pv_img" alt="" hidden><div class="ph" id="pv_ph">FOTO</div>
+          <div><small>SNIPER DETECTADO:</small><strong id="pv_nome">SEU NOME</strong><small>STATUS: <i>CONECTADO</i></small></div>
         </div>
       </div>
 
-      <button class="btn" id="send" type="submit">ENVIAR PERSONALIZAÇÃO</button>
+      <button class="btn" id="send" type="submit">COLOCAR NO MEU APP</button>
       <div class="err" id="err"></div>
-      <div class="foot">Suas imagens são enviadas com segurança e usadas só para personalizar o seu app.</div>
+      <div class="foot">Sua imagem é usada só para personalizar o seu app. Quer trocar depois? É só enviar de novo.</div>
     </form>
 
     <div class="done" id="done">
       <div class="check">✓</div>
-      <h2>Recebemos tudo! 🏁</h2>
-      <p>Assim que a personalização do seu software com as imagens que você enviou estiver pronta, <strong>entraremos em contato</strong>.</p>
-      <p>Agora você já pode fazer o download e começar a usar o nosso software nativo.</p>
+      <h2>Pronto, já está valendo! 🏁</h2>
+      <p>No tablet, <strong>feche o MOTOSCOPE e abra de novo com internet</strong>. Seu nome e sua foto aparecem no topo do app.</p>
+      <p>Vale em todo aparelho Android ativado com esse e-mail e continua valendo quando o app atualizar.</p>
+      <p>Ainda não instalou? Baixe aqui:</p>
       <a class="dlbtn primary" id="dl" href="https://github.com/hpinstrutor-alt/motoscope/releases/latest/download/MOTOSCOPE-V6.apk">⬇️ Baixar o MOTOSCOPE V6</a>
     </div>
   </div>
@@ -169,39 +166,45 @@ const ANON="sb_publishable_HMwfDU3R6IFYqjsfgX7VoQ_glwxjnZt";
 const H={apikey:ANON,Authorization:"Bearer "+ANON,"Content-Type":"application/json"};
 const $=id=>document.getElementById(id);
 
-// preview + guarda o arquivo escolhido
-const files={splash:null,avatar:null,wm:null};
-function wireUp(inputId,dropId,key){
-  const inp=$(inputId), drop=$(dropId);
-  inp.addEventListener("change",()=>{
-    const f=inp.files&&inp.files[0]; if(!f)return;
-    files[key]=f;
-    const url=URL.createObjectURL(f);
-    drop.classList.add("has");
-    drop.querySelector(".thumb").style.backgroundImage=`url(${url})`;
-    drop.querySelector(".thumb").textContent="";
-    drop.querySelector(".txt b").textContent="Imagem escolhida ✓";
-    drop.querySelector(".txt span").textContent=f.name;
-  });
-}
-wireUp("f_splash","d_splash","splash");
-wireUp("f_avatar","d_avatar","avatar");
-wireUp("f_wm","d_wm","wm");
+let foto="";
+$("nome").addEventListener("input",()=>{$("pv_nome").textContent=$("nome").value.trim()||"SEU NOME";});
+$("f_avatar").addEventListener("change",async()=>{
+  const f=$("f_avatar").files&&$("f_avatar").files[0]; if(!f)return;
+  const drop=$("d_avatar"), err=$("err"); err.textContent="";
+  try{ foto=await prepararFoto(f); }
+  catch(e){ foto=""; $("pv_img").hidden=true; $("pv_ph").hidden=false; $("pv_ph").style.display="";
+    drop.classList.remove("has"); drop.querySelector(".thumb").style.backgroundImage=""; drop.querySelector(".thumb").textContent="＋";
+    drop.querySelector(".txt b").textContent="Enviar imagem"; drop.querySelector(".txt span").textContent="Toque para escolher";
+    err.textContent="Não consegui abrir essa imagem. Escolha uma em JPG ou PNG."; return; }
+  drop.classList.add("has");
+  drop.querySelector(".thumb").style.backgroundImage=`url(${foto})`;
+  drop.querySelector(".thumb").textContent="";
+  drop.querySelector(".txt b").textContent="Imagem escolhida ✓";
+  drop.querySelector(".txt span").textContent=f.name;
+  $("pv_img").src=foto; $("pv_img").hidden=false; $("pv_ph").style.display="none";
+});
 
-// redimensiona no navegador (deixa o envio leve) -> data URI JPEG
-function toDataURL(file,maxDim,quality){
+// deixa a imagem quadrada e leve; logo sem fundo ganha fundo claro ou escuro, o que der contraste
+function prepararFoto(file){
   return new Promise((resolve,reject)=>{
-    const img=new Image();
+    const img=new Image(), url=URL.createObjectURL(file);
     img.onload=()=>{
-      let{width:w,height:h}=img;
-      const s=Math.min(1,maxDim/Math.max(w,h));
-      w=Math.round(w*s); h=Math.round(h*s);
-      const c=document.createElement("canvas"); c.width=w; c.height=h;
-      const ctx=c.getContext("2d"); ctx.drawImage(img,0,0,w,h);
-      resolve(c.toDataURL("image/jpeg",quality));
+      try{
+        const L=512, w0=img.naturalWidth||L, h0=img.naturalHeight||L, k=Math.min(L/w0,L/h0);
+        const w=Math.round(w0*k), h=Math.round(h0*k);
+        const c=document.createElement("canvas"); c.width=c.height=L;
+        const x=c.getContext("2d",{willReadFrequently:true});
+        x.drawImage(img,(L-w)/2,(L-h)/2,w,h);
+        const d=x.getImageData((L-w)>>1,(L-h)>>1,Math.max(1,w-1),Math.max(1,h-1)).data; let luz=0,peso=0,vazio=0;
+        for(let i=0;i<d.length;i+=16){const a=d[i+3]/255; luz+=a*(.3*d[i]+.59*d[i+1]+.11*d[i+2]); peso+=a; if(a<.1)vazio++;}
+        const semFundo=vazio>d.length/16*.02;
+        x.globalCompositeOperation="destination-over";
+        x.fillStyle=semFundo&&peso&&luz/peso<110?"#fff":"#000"; x.fillRect(0,0,L,L);
+        resolve(c.toDataURL("image/jpeg",.9));
+      }catch(e){reject(e);}finally{URL.revokeObjectURL(url);}
     };
-    img.onerror=reject;
-    img.src=URL.createObjectURL(file);
+    img.onerror=()=>{URL.revokeObjectURL(url);reject(new Error("imagem"));};
+    img.src=url;
   });
 }
 
@@ -215,28 +218,25 @@ $("form").addEventListener("submit",async e=>{
   const whats=$("whats").value.trim();
   const nome=$("nome").value.trim();
   if(!email||email.indexOf("@")<1){err.textContent="Confira o seu e-mail.";return;}
-  if(!files.splash||!files.avatar||!files.wm){err.textContent="Envie as 3 imagens.";return;}
+  if(!foto){err.textContent="Escolha a sua foto ou logo.";return;}
 
   const btn=$("send"); btn.disabled=true;
   btn.innerHTML='<span class="spin"></span>Enviando...';
   try{
-    const [splash,avatar,wm]=await Promise.all([
-      toDataURL(files.splash,1600,.85),
-      toDataURL(files.avatar,700,.9),
-      toDataURL(files.wm,900,.9)
-    ]);
-    const body={p_email:email,p_whatsapp:whats,p_nome:nome,p_splash:splash,p_avatar:avatar,p_watermark:wm};
+    const body={p_email:email,p_whatsapp:whats,p_nome:nome,p_avatar:foto};
     const r=await fetch(SUPA+"/rest/v1/rpc/enviar_pedido_marca",{method:"POST",headers:H,body:JSON.stringify(body)});
     const t=(await r.text()).replace(/"/g,"");
-    if(t==="nao_assinante"){err.textContent="Este e-mail ainda não tem assinatura ativa. Assine o MOTOSCOPE para personalizar o seu app (use o mesmo e-mail da compra).";btn.disabled=false;btn.textContent="ENVIAR PERSONALIZAÇÃO";return;}
-    if(t==="email_invalido"){err.textContent="Confira o e-mail — use exatamente o mesmo da sua compra.";btn.disabled=false;btn.textContent="ENVIAR PERSONALIZAÇÃO";return;}
+    if(t==="nao_assinante"){err.textContent="Este e-mail ainda não tem assinatura ativa. Assine o MOTOSCOPE para personalizar o seu app (use o mesmo e-mail da compra).";btn.disabled=false;btn.textContent="COLOCAR NO MEU APP";return;}
+    if(t==="email_invalido"){err.textContent="Confira o e-mail — use exatamente o mesmo da sua compra.";btn.disabled=false;btn.textContent="COLOCAR NO MEU APP";return;}
+    const avisos={nome_invalido:"Digite o nome que vai aparecer no app.",foto_invalida:"Não consegui usar essa imagem. Escolha outra.",muitas_trocas:"Você já trocou muitas vezes hoje. Tente de novo amanhã."};
+    if(avisos[t]){err.textContent=avisos[t];btn.disabled=false;btn.textContent="COLOCAR NO MEU APP";return;}
     if(!r.ok||t!=="ok"){throw new Error(t||("HTTP "+r.status));}
     $("form").style.display="none";
     $("done").classList.add("show");
     window.scrollTo({top:0,behavior:"smooth"});
   }catch(ex){
     err.textContent="Não consegui enviar ("+ex.message+"). Tente de novo ou fale no WhatsApp.";
-    btn.disabled=false; btn.textContent="ENVIAR PERSONALIZAÇÃO";
+    btn.disabled=false; btn.textContent="COLOCAR NO MEU APP";
   }
 });
 </script>
