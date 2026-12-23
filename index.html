@@ -145,7 +145,8 @@ section{position:relative}
 .prod h3{font-size:clamp(34px,4vw,48px)}
 .prod h3 em{font-style:normal;color:var(--red)}
 .prod .for{display:flex;align-items:center;gap:12px;padding:14px 16px;border:1px solid var(--line2);background:rgba(0,0,0,.3)}
-.prod .for svg{flex:0 0 auto;width:46px;height:46px}
+.prod .for img{flex:0 0 auto;width:168px;height:auto;filter:drop-shadow(0 0 1px rgba(255,255,255,.55)) drop-shadow(0 0 14px rgba(255,255,255,.16))}
+@media (max-width:480px){.prod .for{flex-direction:column;align-items:flex-start}.prod .for img{width:200px}}
 .prod .for b{font-family:var(--head);font-size:22px;letter-spacing:.04em;text-transform:uppercase;display:block;line-height:1}
 .prod .for span{font-size:14px;color:var(--mut)}
 .prod ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}
@@ -431,7 +432,7 @@ footer .links a:hover{color:var(--ink)}
         <a class="btn btn-red" href="#vto">Tenho o VTO2004 <small>tablet</small></a>
         <a class="btn btn-chrome" href="#sto">Tenho o STO1004 <small>PC</small></a>
       </div>
-      <div class="meta"><span>R$ 49,97/mês cada versão</span><span>Teste grátis de 30 dias no tablet</span><span>Sem fidelidade</span></div>
+      <div class="meta"><span>R$ 49,97/mês cada versão</span><span>Ativa com o e-mail da compra</span><span>Sem fidelidade</span></div>
     </div>
     <div class="hero-badge">
       <img src="assets/killerscope-logo.webp" alt="" width="640" height="440" fetchpriority="high">
@@ -462,14 +463,14 @@ footer .links a:hover{color:var(--ink)}
         <article class="prod tab reveal" id="vto" aria-labelledby="h-vto">
           <div class="media">
             <video src="assets/tablet-app.mp4" poster="assets/tablet-app-poster.jpg" muted loop playsinline preload="none" aria-label="O MOTOSCOPE V6 em uso no tablet"></video>
-            <div class="tagos"><span class="tag hot">30 dias grátis</span><span class="tag">Android</span></div>
+            <div class="tagos"><span class="tag">Tablet Android</span></div>
           </div>
           <div class="body">
             <p class="kicker">MOTOSCOPE V6 · versão tablet</p>
             <h3>Diagnóstico <em>na palma</em> da mão</h3>
             <div class="for">
-              <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="8" width="36" height="32" rx="3" fill="none" stroke="#e04cff" stroke-width="2.4"/><path d="M11 30l5-9 4 6 5-12 4 9 3-4 5 6" fill="none" stroke="#22d3ee" stroke-width="2.2" stroke-linejoin="round"/></svg>
-              <div><b>Micsig VTO2004</b><span>App Android instalado no osciloscópio-tablet</span></div>
+              <img src="assets/micsig-vto2004.png" alt="Osciloscópio Micsig VTO2004" width="560" height="319" loading="lazy">
+              <div><span>Para quem tem este osciloscópio</span><b>Micsig VTO2004</b><span>App para tablet Android, ligado ao osciloscópio pelo cabo USB</span></div>
             </div>
             <ul>
               <li>Testes guiados com pré-configurações prontas e imagens de onde colocar as pontas de prova</li>
@@ -480,15 +481,13 @@ footer .links a:hover{color:var(--ink)}
             </ul>
             <div>
               <div class="price"><span class="cur">R$</span><span class="num">49,97</span><span class="per">/mês</span></div>
-              <p class="price-note">Teste 30 dias grátis, sem cartão · Sem fidelidade</p>
+              <p class="price-note">Assinatura própria, separada da versão PC · Sem fidelidade</p>
             </div>
             <div class="actions">
-              <a class="btn btn-red" href="https://github.com/hpinstrutor-alt/motoscope/releases/latest/download/MOTOSCOPE-V6.apk" download>
-                <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 20h16" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>
-                Baixar teste grátis <small>APK · Android</small></a>
-              <a class="btn btn-line" href="https://www.asaas.com/c/j7w8s1zl9z3zbgc6" target="_blank" rel="noopener">Assinar a versão tablet</a>
+              <a class="btn btn-red" href="https://www.asaas.com/c/j7w8s1zl9z3zbgc6" target="_blank" rel="noopener">Assinar a versão tablet</a>
+              <a class="btn btn-line" href="https://github.com/hpinstrutor-alt/motoscope/releases/latest/download/MOTOSCOPE-V6.apk" download>Baixar o aplicativo <small>Android · 110 MB</small></a>
             </div>
-            <p class="help"><a href="guia-instalacao-motoscope-v6.pdf" target="_blank" rel="noopener">Guia de instalação no tablet (PDF)</a></p>
+            <p class="help">Na primeira abertura, digite o e-mail da compra para usar. Se o Android avisar “App de risco bloqueado”, toque em “Mais detalhes” e em “Instalar assim mesmo”.</p>
           </div>
         </article>
 
@@ -502,8 +501,8 @@ footer .links a:hover{color:var(--ink)}
             <p class="kicker">MOTOSCOPE V6 PC · versão computador</p>
             <h3>A tela <em>grande</em> da sua oficina</h3>
             <div class="for">
-              <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="8" width="38" height="25" rx="2" fill="none" stroke="#ff2433" stroke-width="2.4"/><path d="M17 40h14M24 33v7" stroke="#ff2433" stroke-width="2.4"/><path d="M10 24l5-8 4 5 5-9 4 8 3-3 6 7" fill="none" stroke="#ffd60a" stroke-width="2.2" stroke-linejoin="round"/></svg>
-              <div><b>Micsig STO1004</b><span>Programa Windows que espelha o osciloscópio por Wi-Fi</span></div>
+              <img src="assets/micsig-sto1004.png" alt="Osciloscópio Micsig STO1004" width="560" height="378" loading="lazy">
+              <div><span>Para quem tem este osciloscópio</span><b>Micsig STO1004</b><span>Programa Windows que espelha o osciloscópio por Wi-Fi</span></div>
             </div>
             <ul>
               <li>Espelho do STO1004 no monitor do computador, pelo Wi-Fi da oficina</li>
@@ -519,9 +518,9 @@ footer .links a:hover{color:var(--ink)}
             </div>
             <div class="actions">
               <a class="btn btn-red" href="https://www.asaas.com/c/vwqe52pxtcxm638w" target="_blank" rel="noopener">Assinar a versão PC</a>
-              <a class="btn btn-line" href="https://wa.me/5547997552537?text=Ol%C3%A1!%20Quero%20o%20instalador%20do%20MOTOSCOPE%20V6%20PC" target="_blank" rel="noopener" data-pc-download>Pedir o instalador <small>pelo WhatsApp</small></a>
+              <a class="btn btn-line" href="https://github.com/hpinstrutor-alt/motoscope/releases/download/pc-v1.0.0/MOTOSCOPE-V6-PC-Instalador.exe" download>Baixar o instalador <small>Windows · 150 MB</small></a>
             </div>
-            <p class="help">O programa só abre com o e-mail de uma assinatura ativa. <a href="#smartscreen">Aviso azul do Windows? Veja o que fazer.</a></p>
+            <p class="help">Na primeira abertura, digite o e-mail da compra para usar. <a href="#smartscreen">Aviso azul do Windows? Veja o que fazer.</a></p>
           </div>
         </article>
       </div>
@@ -686,7 +685,7 @@ footer .links a:hover{color:var(--ink)}
         <div><span class="k">03</span><div><h3>Envie</h3><p>O relatório vai para o WhatsApp do cliente. Você confere e envia.</p></div></div>
       </div>
       <div class="rep-both">
-        <div><b>Tablet · VTO2004</b><span>Relatório do diagnóstico enviado direto no WhatsApp do cliente, pelo próprio osciloscópio.</span></div>
+        <div><b>Tablet · VTO2004</b><span>Relatório do diagnóstico enviado direto no WhatsApp do cliente, pelo próprio tablet.</span></div>
         <div><b>PC · STO1004</b><span>PDF com até 6 capturas. Fica salvo em Documentos, na pasta “relatorios motoscope v6”.</span></div>
       </div>
     </div>
@@ -733,9 +732,9 @@ footer .links a:hover{color:var(--ink)}
         <thead><tr><th scope="col"><span class="sr">Item</span></th><th scope="col">Tablet</th><th scope="col">PC</th></tr></thead>
         <tbody>
           <tr><th scope="row">Osciloscópio</th><td><b>Micsig VTO2004</b></td><td><b>Micsig STO1004</b></td></tr>
-          <tr><th scope="row">Onde roda</th><td>App Android, no próprio osciloscópio-tablet</td><td>Computador com Windows 10 ou 11, ligado ao osciloscópio pelo Wi-Fi</td></tr>
+          <tr><th scope="row">Onde roda</th><td>Tablet Android, ligado ao osciloscópio pelo cabo USB</td><td>Computador com Windows 10 ou 11, ligado ao osciloscópio pelo Wi-Fi</td></tr>
           <tr><th scope="row">Preço</th><td><b>R$ 49,97/mês</b></td><td><b>R$ 49,97/mês</b></td></tr>
-          <tr><th scope="row">Teste grátis</th><td><span class="y">30 dias</span>, sem cartão</td><td>Não tem. Assine para ativar.</td></tr>
+          <tr><th scope="row">Como ativa</th><td>Com o e-mail da compra</td><td>Com o e-mail da compra</td></tr>
           <tr><th scope="row">Testes guiados com pré-configuração</th><td><span class="y">SIM</span></td><td>—</td></tr>
           <tr><th scope="row">Transdutores</th><td><span class="y">SIM</span></td><td>—</td></tr>
           <tr><th scope="row">Biblioteca de sinais (referência)</th><td>—</td><td><span class="y">SIM</span></td></tr>
@@ -761,9 +760,9 @@ footer .links a:hover{color:var(--ink)}
       <button role="tab" id="ft-pc" aria-controls="fp-pc" aria-selected="false" tabindex="-1">PC</button>
     </div>
     <div class="steps on" id="fp-tab" role="tabpanel" tabindex="0" aria-labelledby="ft-tab">
-      <div class="step"><span class="num">01</span><h3>Baixe</h3><p>Toque em “Baixar teste grátis” no próprio Micsig VTO2004 e instale o aplicativo. O guia em PDF mostra cada tela.</p></div>
-      <div class="step"><span class="num">02</span><h3>Teste 30 dias</h3><p>Teste o MOTOSCOPE V6 por 30 dias, sem cartão.</p></div>
-      <div class="step"><span class="num">03</span><h3>Assine</h3><p>Gostou? Assine a versão tablet por R$ 49,97/mês.</p></div>
+      <div class="step"><span class="num">01</span><h3>Assine</h3><p>Assine a versão tablet por R$ 49,97/mês. Guarde o e-mail que você usou na compra.</p></div>
+      <div class="step"><span class="num">02</span><h3>Instale</h3><p>No seu tablet Android, toque em “Baixar o aplicativo” e instale. Se aparecer um aviso do Android, toque em “Mais detalhes” e em “Instalar assim mesmo”.</p></div>
+      <div class="step"><span class="num">03</span><h3>Ative</h3><p>Na primeira abertura, digite o e-mail da compra.</p></div>
       <div class="step"><span class="num">04</span><h3>Personalize</h3><p>Envie o seu nome e a sua logo. A gente monta o app com a sua identidade e manda no seu WhatsApp.</p></div>
     </div>
     <div class="steps" id="fp-pc" role="tabpanel" tabindex="0" aria-labelledby="ft-pc" hidden>
@@ -836,7 +835,7 @@ footer .links a:hover{color:var(--ink)}
       <details><summary>Funciona com outros osciloscópios?</summary><div class="a"><p>Hoje o MOTOSCOPE V6 é feito para o Micsig VTO2004 (versão tablet) e para o Micsig STO1004 (versão PC). Se você tem outro modelo, fale com a gente no WhatsApp antes de assinar.</p></div></details>
       <details><summary>Tenho os dois aparelhos. Uma assinatura serve para os dois?</summary><div class="a"><p>Não. São dois produtos separados, cada um com a sua assinatura de R$ 49,97/mês, e cada assinatura funciona em 1 aparelho.</p></div></details>
       <details><summary>Tem fidelidade?</summary><div class="a"><p>Não. A assinatura é mensal e você pode cancelar quando quiser. Sem assinatura ativa, o programa deixa de abrir.</p></div></details>
-      <details><summary>A versão PC tem teste grátis?</summary><div class="a"><p>Ainda não. O teste grátis de 30 dias é da versão tablet. A versão PC é ativada com o e-mail de uma assinatura ativa.</p></div></details>
+      <details><summary>Como eu libero o programa depois de baixar?</summary><div class="a"><p>Na primeira abertura, no tablet ou no PC, digite o mesmo e-mail que você usou na compra. O programa só abre com uma assinatura ativa.</p></div></details>
       <details><summary>O PC precisa de internet?</summary><div class="a"><p>Para ativar, sim. Depois, se a internet cair, o programa continua abrindo por até 3 dias desde a última conferência. Para conectar com o osciloscópio, o computador e o STO1004 precisam estar no mesmo Wi-Fi.</p></div></details>
       <details><summary>O Windows mostrou um aviso azul. É vírus?</summary><div class="a"><p>Não. O aviso aparece porque o programa ainda não tem assinatura digital. Clique em “Mais informações” e depois em “Executar assim mesmo”. <a href="#smartscreen">Veja a imagem do passo a passo.</a></p></div></details>
       <details><summary>Troquei de computador ou de tablet. E agora?</summary><div class="a"><p>Fale com o suporte pelo WhatsApp para liberar o aparelho novo.</p></div></details>
@@ -865,7 +864,6 @@ footer .links a:hover{color:var(--ink)}
     <div class="legal">KillerScope é uma marca da Moto &amp; School - Escola de Mecânica de Motos Ltda · CNPJ 27.520.916/0001-29<br>Rua Fernando Nunes Santana, 561 · CEP 89230-200 · Joinville (SC)<br>MOTOSCOPE V6 é compatível com Micsig VTO2004 e STO1004. Micsig é marca de seu respectivo fabricante; a KillerScope não vende osciloscópios.<br>© <span id="yr">2026</span> KillerScope. Todos os direitos reservados.</div>
     <div class="links">
       <a href="#produtos">Produtos</a>
-      <a href="guia-instalacao-motoscope-v6.pdf" target="_blank" rel="noopener">Guia do tablet (PDF)</a>
       <a href="https://motoeschool.com.br/" target="_blank" rel="noopener">Moto &amp; School</a>
     </div>
   </div>
@@ -886,13 +884,6 @@ document.getElementById('yr').textContent = new Date().getFullYear();
 var top = document.getElementById('top');
 function onS(){ top.classList.toggle('solid', scrollY > 40); }
 addEventListener('scroll', onS, {passive:true}); onS();
-
-/* ---- link do instalador PC ----
-   Preencher PC_DOWNLOAD_URL somente depois que o instalador for publicado (decisão do proprietário). */
-var PC_DOWNLOAD_URL = "";
-document.querySelectorAll('[data-pc-download]').forEach(function(a){
-  if (PC_DOWNLOAD_URL){ a.href = PC_DOWNLOAD_URL; a.removeAttribute('target'); a.innerHTML = 'Baixar o instalador <small>Windows · ~150 MB</small>'; }
-});
 
 /* ---- revelar ao rolar ---- */
 if ('IntersectionObserver' in window && !RM){
