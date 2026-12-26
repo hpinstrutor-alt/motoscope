@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MOTOSCOPE V6 · KillerScope — diagnóstico de motos no Micsig</title>
-<meta name="description" content="Software de diagnóstico por imagem para motos: versão tablet para Micsig VTO2004 e versão PC para Micsig STO1004. R$ 49,97/mês.">
+<meta name="description" content="Software de diagnóstico por imagem para motos: versão tablet para Micsig VTO2004 e versões PC para Micsig STO1004 e ATO1104. R$ 49,97/mês.">
 <link rel="canonical" href="https://killerscope.com.br/">
 <meta name="theme-color" content="#07080b">
 <link rel="icon" type="image/png" href="assets/favicon.png">
@@ -12,7 +12,7 @@
 <meta property="og:locale" content="pt_BR">
 <meta property="og:site_name" content="KillerScope">
 <meta property="og:title" content="MOTOSCOPE V6 — software de diagnóstico por imagem para motos">
-<meta property="og:description" content="No tablet com o Micsig VTO2004 ou no PC com o Micsig STO1004. R$ 49,97/mês.">
+<meta property="og:description" content="No tablet com o Micsig VTO2004 ou no PC com o Micsig STO1004 ou ATO1104. R$ 49,97/mês.">
 <meta property="og:url" content="https://killerscope.com.br/">
 <meta property="og:image" content="https://killerscope.com.br/assets/og-killerscope.jpg">
 <meta property="og:image:alt" content="Logo da KillerScope">
@@ -23,7 +23,8 @@
 {"@context":"https://schema.org","@graph":[
  {"@type":"Organization","name":"KillerScope","url":"https://killerscope.com.br/","logo":"https://killerscope.com.br/assets/killerscope-logo.webp","parentOrganization":{"@type":"Organization","name":"Moto & School","url":"https://motoeschool.com.br/"}},
  {"@type":"SoftwareApplication","name":"MOTOSCOPE V6 (tablet)","operatingSystem":"Android","applicationCategory":"BusinessApplication","offers":{"@type":"Offer","price":"49.97","priceCurrency":"BRL"}},
- {"@type":"SoftwareApplication","name":"MOTOSCOPE V6 PC","operatingSystem":"Windows 10, Windows 11","applicationCategory":"BusinessApplication","offers":{"@type":"Offer","price":"49.97","priceCurrency":"BRL"}}
+ {"@type":"SoftwareApplication","name":"MOTOSCOPE V6 PC (STO1004)","operatingSystem":"Windows 10, Windows 11","applicationCategory":"BusinessApplication","offers":{"@type":"Offer","price":"49.97","priceCurrency":"BRL"}},
+ {"@type":"SoftwareApplication","name":"MOTOSCOPE V6 PC (ATO1104)","operatingSystem":"Windows 10, Windows 11","applicationCategory":"BusinessApplication","offers":{"@type":"Offer","price":"49.97","priceCurrency":"BRL"}}
 ]}
 </script>
 <style>
@@ -127,14 +128,16 @@ section{position:relative}
 @media (max-width:700px){.band{padding:80px 0}}
 
 /* ---------- escolha do produto ---------- */
-.pick{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.pick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
 .prod{position:relative;background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);overflow:hidden;display:flex;flex-direction:column;isolation:isolate}
 .prod::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:var(--acc)}
 .prod.tab{--acc:linear-gradient(90deg,var(--ch3),var(--ch2))}
 .prod.pc{--acc:linear-gradient(90deg,var(--red),var(--ch1))}
+.prod.ato{--acc:linear-gradient(90deg,var(--ch2),var(--ch4))}
 .prod .media{position:relative;aspect-ratio:16/10;overflow:hidden;background:#000}
 .prod .media video,.prod .media img{width:100%;height:100%;object-fit:cover}
 .prod.pc .media img{object-position:72% 40%}
+.prod.ato .media img{object-position:50% 40%}
 .prod.tab .media video{object-position:50% 30%}
 .prod .media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,var(--panel2))}
 .prod .tagos{position:absolute;left:18px;top:18px;z-index:2;display:flex;gap:8px;flex-wrap:wrap}
@@ -142,11 +145,11 @@ section{position:relative}
 .tag.hot{background:#c80f1c;border-color:#c80f1c;color:#fff}
 .prod .body{padding:4px 30px 30px;display:flex;flex-direction:column;gap:18px;flex:1;position:relative;z-index:1;margin-top:-30px}
 .prod .kicker{font-family:var(--mono);font-size:12px;letter-spacing:.18em;color:var(--mut);text-transform:uppercase}
-.prod h3{font-size:clamp(34px,4vw,48px)}
+.prod h3{font-size:clamp(32px,3.1vw,40px)}
 .prod h3 em{font-style:normal;color:var(--red)}
-.prod .for{display:flex;align-items:center;gap:12px;padding:14px 16px;border:1px solid var(--line2);background:rgba(0,0,0,.3)}
-.prod .for img{flex:0 0 auto;width:168px;height:auto;filter:drop-shadow(0 0 1px rgba(255,255,255,.55)) drop-shadow(0 0 14px rgba(255,255,255,.16))}
-@media (max-width:480px){.prod .for{flex-direction:column;align-items:flex-start}.prod .for img{width:200px}}
+.prod .for{display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px;padding:14px 16px;border:1px solid var(--line2);background:rgba(0,0,0,.3)}
+.prod .for img{flex:0 0 auto;width:auto;max-width:100%;height:150px;object-fit:contain;filter:drop-shadow(0 0 1px rgba(255,255,255,.55)) drop-shadow(0 0 14px rgba(255,255,255,.16))}
+.prod .btn[aria-disabled=true]{opacity:.45;pointer-events:none}
 .prod .for b{font-family:var(--head);font-size:22px;letter-spacing:.04em;text-transform:uppercase;display:block;line-height:1}
 .prod .for span{font-size:14px;color:var(--mut)}
 .prod ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}
@@ -159,14 +162,15 @@ section{position:relative}
 .price-note{font-family:var(--mono);font-size:12px;color:var(--faint);letter-spacing:.03em}
 .prod .actions{display:grid;gap:10px}
 .prod .actions .btn{width:100%}
+.prod .actions .btn-line{flex-direction:column;gap:4px}
 .prod .help{font-size:13.5px;color:var(--mut);text-align:center}
 .prod .help a{color:var(--ink)}
-.ou{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:3;width:58px;height:58px;border-radius:50%;background:var(--bg);border:1px solid var(--line2);display:grid;place-items:center;font-family:var(--head);font-weight:800;font-size:20px;color:var(--mut)}
 .pick-wrap{position:relative}
 .two-subs{margin-top:22px;padding:18px 22px;border:1px dashed var(--line2);display:flex;gap:14px;align-items:flex-start;color:var(--mut);font-size:15px}
 .two-subs b{color:var(--ink)}
 .two-subs svg{flex:0 0 auto;margin-top:2px}
-@media (max-width:900px){.pick{grid-template-columns:1fr}.ou{display:none}.prod .body{padding:4px 22px 24px}}
+@media (max-width:1080px){.pick{grid-template-columns:minmax(0,620px);justify-content:center}}
+@media (max-width:900px){.prod .body{padding:4px 22px 24px}}
 
 /* ---------- console de funções ---------- */
 .console{display:grid;grid-template-columns:300px 1fr;border:1px solid var(--line2);background:#0a0c10;box-shadow:0 40px 90px rgba(0,0,0,.6)}
@@ -291,7 +295,8 @@ section{position:relative}
 .cmp{width:100%;border-collapse:collapse;font-size:15.5px}
 .cmp th,.cmp td{padding:16px 18px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
 .cmp thead th{font-family:var(--head);font-weight:800;font-size:22px;letter-spacing:.05em;text-transform:uppercase;border-bottom:2px solid var(--red)}
-.cmp tbody th{font-weight:600;color:var(--mut);width:28%}
+.cmp tbody th{font-weight:600;color:var(--mut);width:22%}
+@media (max-width:700px){.cmp{min-width:640px}}
 .cmp td b{color:#fff}
 .cmp .y{color:var(--ch4);font-family:var(--mono);font-weight:700}
 .cmp-wrap{overflow-x:auto;border:1px solid var(--line);background:var(--panel)}
@@ -431,6 +436,7 @@ footer .links a:hover{color:var(--ink)}
       <div class="ctas">
         <a class="btn btn-red" href="#vto">Tenho o VTO2004 <small>tablet</small></a>
         <a class="btn btn-chrome" href="#sto">Tenho o STO1004 <small>PC</small></a>
+        <a class="btn btn-chrome" href="#ato">Tenho o ATO1104 <small>PC</small></a>
       </div>
       <div class="meta"><span>R$ 49,97/mês cada versão</span><span>Ativa com o e-mail da compra</span><span>Sem fidelidade</span></div>
     </div>
@@ -452,9 +458,9 @@ footer .links a:hover{color:var(--ink)}
 <section class="band" id="produtos" aria-labelledby="h-prod"><span id="assinar"></span>
   <div class="wrap">
     <div class="head center reveal">
-      <p class="eyebrow">Dois produtos. Um para cada osciloscópio.</p>
+      <p class="eyebrow">Três versões. Uma para cada osciloscópio.</p>
       <h2 id="h-prod">Qual Micsig está na sua bancada?</h2>
-      <p>O MOTOSCOPE V6 tem duas versões, cada uma feita para um aparelho. Escolha pela que combina com o seu osciloscópio.</p>
+      <p>O MOTOSCOPE V6 tem três versões, cada uma feita para um aparelho. Compare a foto com o seu osciloscópio e escolha a sua.</p>
     </div>
 
     <div class="pick-wrap">
@@ -481,10 +487,10 @@ footer .links a:hover{color:var(--ink)}
             </ul>
             <div>
               <div class="price"><span class="cur">R$</span><span class="num">49,97</span><span class="per">/mês</span></div>
-              <p class="price-note">Assinatura própria, separada da versão PC · Sem fidelidade</p>
+              <p class="price-note">Assinatura própria, só para o VTO2004 · Sem fidelidade</p>
             </div>
             <div class="actions">
-              <a class="btn btn-red" href="https://www.asaas.com/c/j7w8s1zl9z3zbgc6" target="_blank" rel="noopener">Assinar a versão tablet</a>
+              <a class="btn btn-red" href="https://www.asaas.com/c/j7w8s1zl9z3zbgc6" target="_blank" rel="noopener">Assinar a versão VTO2004</a>
               <a class="btn btn-line" href="https://github.com/hpinstrutor-alt/motoscope/releases/download/v185.1/MOTOSCOPE-V6.apk" download>Baixar o aplicativo <small>Android · 110 MB</small></a>
             </div>
             <p class="help">Na primeira abertura, digite o e-mail da compra para usar. Se o Android avisar “App de risco bloqueado”, toque em “Mais detalhes” e em “Instalar assim mesmo”.</p>
@@ -495,10 +501,10 @@ footer .links a:hover{color:var(--ink)}
         <article class="prod pc reveal" id="sto" aria-labelledby="h-sto">
           <div class="media">
             <img src="assets/pc-arte.webp" alt="Arte do MOTOSCOPE V6 PC: moto e osciloscópio em ambiente de oficina" width="1060" height="428" loading="lazy">
-            <div class="tagos"><span class="tag hot">Novo</span><span class="tag">Windows 10 e 11</span></div>
+            <div class="tagos"><span class="tag">Windows 10 e 11</span></div>
           </div>
           <div class="body">
-            <p class="kicker">MOTOSCOPE V6 PC · versão computador</p>
+            <p class="kicker">MOTOSCOPE V6 PC · versão STO1004</p>
             <h3>A tela <em>grande</em> da sua oficina</h3>
             <div class="for">
               <img src="assets/micsig-sto1004.png" alt="Osciloscópio Micsig STO1004" width="560" height="378" loading="lazy">
@@ -506,6 +512,7 @@ footer .links a:hover{color:var(--ink)}
             </div>
             <ul>
               <li>Espelho do STO1004 no monitor do computador, pelo Wi-Fi da oficina</li>
+              <li>31 autoajustes: escolha o teste, veja a foto de onde ligar as pontas e o osciloscópio se ajusta sozinho</li>
               <li>Cursores de tempo e tensão, régua de grau, medições, trigger e ajuste fino</li>
               <li>Biblioteca de sinais: salve uma referência e compare com o sinal ao vivo</li>
               <li>Funções especiais: equalizador de vácuo, decodificador CAN e pinagem de 99 modelos de ECU/ECM</li>
@@ -514,22 +521,55 @@ footer .links a:hover{color:var(--ink)}
             </ul>
             <div>
               <div class="price"><span class="cur">R$</span><span class="num">49,97</span><span class="per">/mês</span></div>
-              <p class="price-note">Assinatura própria, separada da versão tablet · Sem fidelidade</p>
+              <p class="price-note">Assinatura própria, só para o STO1004 · Sem fidelidade</p>
             </div>
             <div class="actions">
-              <a class="btn btn-red" href="https://www.asaas.com/c/vwqe52pxtcxm638w" target="_blank" rel="noopener">Assinar a versão PC</a>
+              <a class="btn btn-red" href="https://www.asaas.com/c/vwqe52pxtcxm638w" target="_blank" rel="noopener">Assinar a versão STO1004</a>
               <a class="btn btn-line" href="https://github.com/hpinstrutor-alt/motoscope/releases/download/pc-v1.0.0/MOTOSCOPE-V6-PC-Instalador.exe" download>Baixar o instalador <small>Windows · 150 MB</small></a>
             </div>
             <p class="help">Na primeira abertura, digite o e-mail da compra para usar. <a href="#smartscreen">Aviso azul do Windows? Veja o que fazer.</a></p>
           </div>
         </article>
+
+        <!-- PC ATO1104 -->
+        <article class="prod ato reveal" id="ato" aria-labelledby="h-ato">
+          <div class="media">
+            <img src="assets/pc-equalizador.webp" alt="Equalizador de vácuo do MOTOSCOPE V6 no computador, tela de exemplo" width="1000" height="720" loading="lazy">
+            <div class="tagos"><span class="tag hot">Novo</span><span class="tag">Windows 10 e 11</span></div>
+          </div>
+          <div class="body">
+            <p class="kicker">MOTOSCOPE V6 PC · versão ATO1104</p>
+            <h3>Seu ATO na <em>tela grande</em></h3>
+            <div class="for">
+              <img src="assets/micsig-ato1104.png" alt="Osciloscópio Micsig ATO1104" width="560" height="433" loading="lazy">
+              <div><span>Para quem tem este osciloscópio</span><b>Micsig ATO1104</b><span>Programa Windows, pelo hotspot (Wi-Fi) do computador. No aparelho está escrito “tBook mini”</span></div>
+            </div>
+            <ul>
+              <li>Espelho do ATO1104 no monitor do computador, sem fio</li>
+              <li>31 autoajustes: escolha o teste, veja a foto de onde ligar as pontas e o osciloscópio se ajusta sozinho</li>
+              <li>Cursores de tempo e tensão, régua de grau, medições, trigger e ajuste fino</li>
+              <li>Biblioteca de sinais: salve uma referência e compare com o sinal ao vivo</li>
+              <li>Funções especiais: equalizador de vácuo, decodificador CAN e pinagem de 99 modelos de ECU/ECM</li>
+              <li>Relatório em PDF com até 6 capturas, enviado pelo WhatsApp</li>
+              <li>Nome e logo da sua oficina no crachá do programa</li>
+            </ul>
+            <div>
+              <div class="price"><span class="cur">R$</span><span class="num">49,97</span><span class="per">/mês</span></div>
+              <p class="price-note">Assinatura própria, só para o ATO1104 · Sem fidelidade</p>
+            </div>
+            <div class="actions">
+              <a class="btn btn-red" data-falta="link-asaas-ato" aria-disabled="true">Assinar a versão ATO1104</a>
+              <a class="btn btn-line" data-falta="release-ato" aria-disabled="true">Baixar o instalador <small>Windows</small></a>
+            </div>
+            <p class="help">Na primeira abertura, digite o e-mail da compra para usar. <a href="#smartscreen">Aviso azul do Windows? Veja o que fazer.</a></p>
+          </div>
+        </article>
       </div>
-      <div class="ou" aria-hidden="true">OU</div>
     </div>
 
     <div class="two-subs reveal">
       <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="#ff2433" stroke-width="2"/><path d="M12 7v6M12 16.5v.5" stroke="#ff2433" stroke-width="2.4" stroke-linecap="round"/></svg>
-      <p><b>Tem os dois aparelhos?</b> Cada versão tem a sua própria assinatura e funciona em 1 aparelho. Para usar no tablet e no PC, são duas assinaturas.</p>
+      <p><b>Tem mais de um osciloscópio?</b> Cada versão tem a sua própria assinatura e funciona em 1 aparelho. Para usar duas versões, são duas assinaturas.</p>
     </div>
   </div>
 </section>
@@ -600,7 +640,7 @@ footer .links a:hover{color:var(--ink)}
         <div class="panel" id="p-rel" role="tabpanel" tabindex="0" aria-labelledby="t-rel" hidden>
           <div class="bar"><span>CAPTURAR · RELATÓRIO · ENVIAR</span><span class="avail"><span class="av on">TABLET</span><span class="av on">PC</span></span></div>
           <h3>Relatório para o cliente</h3>
-          <p class="desc">Capture as telas do diagnóstico (na versão PC, até 6 por relatório). O programa monta um PDF com os dados da sua empresa, da moto, os sinais e o laudo, e abre o WhatsApp do cliente para você conferir e enviar. O cliente vê o defeito, e o orçamento ganha prova.</p>
+          <p class="desc">Capture as telas do diagnóstico (nas versões PC, até 6 por relatório). O programa monta um PDF com os dados da sua empresa, da moto, os sinais e o laudo, e abre o WhatsApp do cliente para você conferir e enviar. O cliente vê o defeito, e o orçamento ganha prova.</p>
           <div class="screen" style="background-image:none">
             <div class="report">
               <div class="pdf" aria-hidden="true">
@@ -625,14 +665,14 @@ footer .links a:hover{color:var(--ink)}
         <div class="panel" id="p-pin" role="tabpanel" tabindex="0" aria-labelledby="t-pin" hidden>
           <div class="bar"><span>FILTRO · BUSCA · PÁGINA GRANDE</span><span class="avail"><span class="av on">TABLET</span><span class="av on">PC</span></span></div>
           <h3>Pinagem de ECU/ECM</h3>
-          <p class="desc">Consulte a pinagem sem sair do diagnóstico. Na versão PC são 99 modelos de motos e scooters, com filtro por marca, busca por nome e a página em tamanho grande.</p>
+          <p class="desc">Consulte a pinagem sem sair do diagnóstico. Nas versões PC são 99 modelos de motos e scooters, com filtro por marca, busca por nome e a página em tamanho grande.</p>
           <div class="screen" style="background-image:none">
             <div class="pin">
               <div class="list" aria-hidden="true">
                 <input value="buscar modelo…" readonly tabindex="-1">
                 <div class="it">Motos</div><div class="it sel">Scooters</div><div class="it">Por marca</div><div class="it">Por nome</div>
               </div>
-              <div class="ecu"><div class="big">99<small>modelos na versão PC</small></div></div>
+              <div class="ecu"><div class="big">99<small>modelos nas versões PC</small></div></div>
             </div>
             <span class="illus">DEMONSTRAÇÃO</span>
           </div>
@@ -686,7 +726,7 @@ footer .links a:hover{color:var(--ink)}
       </div>
       <div class="rep-both">
         <div><b>Tablet · VTO2004</b><span>Relatório do diagnóstico enviado direto no WhatsApp do cliente, pelo próprio tablet.</span></div>
-        <div><b>PC · STO1004</b><span>PDF com até 6 capturas. Fica salvo em Documentos, na pasta “relatorios motoscope v6”.</span></div>
+        <div><b>PC · STO1004 e ATO1104</b><span>PDF com até 6 capturas. Fica salvo em Documentos, na pasta “relatorios motoscope v6”.</span></div>
       </div>
     </div>
   </div>
@@ -724,24 +764,24 @@ footer .links a:hover{color:var(--ink)}
   <div class="wrap">
     <div class="head reveal">
       <p class="eyebrow">Lado a lado</p>
-      <h2 id="h-cmp">Tablet ou PC?</h2>
+      <h2 id="h-cmp">Qual é a sua versão?</h2>
     </div>
     <div class="cmp-wrap reveal">
       <table class="cmp">
-        <caption class="sr">Comparação entre o MOTOSCOPE V6 tablet e o MOTOSCOPE V6 PC</caption>
-        <thead><tr><th scope="col"><span class="sr">Item</span></th><th scope="col">Tablet</th><th scope="col">PC</th></tr></thead>
+        <caption class="sr">Comparação entre as versões do MOTOSCOPE V6 para VTO2004, STO1004 e ATO1104</caption>
+        <thead><tr><th scope="col"><span class="sr">Item</span></th><th scope="col">Tablet</th><th scope="col">PC</th><th scope="col">PC</th></tr></thead>
         <tbody>
-          <tr><th scope="row">Osciloscópio</th><td><b>Micsig VTO2004</b></td><td><b>Micsig STO1004</b></td></tr>
-          <tr><th scope="row">Onde roda</th><td>Tablet Android, ligado ao osciloscópio pelo cabo USB</td><td>Computador com Windows 10 ou 11, ligado ao osciloscópio pelo Wi-Fi</td></tr>
-          <tr><th scope="row">Preço</th><td><b>R$ 49,97/mês</b></td><td><b>R$ 49,97/mês</b></td></tr>
-          <tr><th scope="row">Como ativa</th><td>Com o e-mail da compra</td><td>Com o e-mail da compra</td></tr>
-          <tr><th scope="row">Testes guiados com pré-configuração</th><td><span class="y">SIM</span></td><td>—</td></tr>
-          <tr><th scope="row">Transdutores</th><td><span class="y">SIM</span></td><td>—</td></tr>
-          <tr><th scope="row">Biblioteca de sinais (referência)</th><td>—</td><td><span class="y">SIM</span></td></tr>
-          <tr><th scope="row">Equalizador de vácuo e rede CAN</th><td><span class="y">SIM</span></td><td><span class="y">SIM</span></td></tr>
-          <tr><th scope="row">Relatório no WhatsApp</th><td><span class="y">SIM</span></td><td><span class="y">SIM</span>, PDF com até 6 capturas</td></tr>
-          <tr><th scope="row">Sua marca</th><td>Seu nome e sua logo no app</td><td>Nome e logo da oficina no crachá</td></tr>
-          <tr><th scope="row">Aparelhos por assinatura</th><td>1</td><td>1</td></tr>
+          <tr><th scope="row">Osciloscópio</th><td><b>Micsig VTO2004</b></td><td><b>Micsig STO1004</b></td><td><b>Micsig ATO1104</b></td></tr>
+          <tr><th scope="row">Onde roda</th><td>Tablet Android, ligado ao osciloscópio pelo cabo USB</td><td>Computador com Windows 10 ou 11, ligado ao osciloscópio pelo Wi-Fi</td><td>Computador com Windows 10 ou 11, ligado ao osciloscópio pelo hotspot do computador</td></tr>
+          <tr><th scope="row">Preço</th><td><b>R$ 49,97/mês</b></td><td><b>R$ 49,97/mês</b></td><td><b>R$ 49,97/mês</b></td></tr>
+          <tr><th scope="row">Como ativa</th><td>Com o e-mail da compra</td><td>Com o e-mail da compra</td><td>Com o e-mail da compra</td></tr>
+          <tr><th scope="row">Ajustes prontos para cada teste, com foto de onde ligar</th><td><span class="y">SIM</span></td><td><span class="y">SIM</span></td><td><span class="y">SIM</span></td></tr>
+          <tr><th scope="row">Transdutores</th><td><span class="y">SIM</span></td><td>—</td><td>—</td></tr>
+          <tr><th scope="row">Biblioteca de sinais (referência)</th><td>—</td><td><span class="y">SIM</span></td><td><span class="y">SIM</span></td></tr>
+          <tr><th scope="row">Equalizador de vácuo e rede CAN</th><td><span class="y">SIM</span></td><td><span class="y">SIM</span></td><td><span class="y">SIM</span></td></tr>
+          <tr><th scope="row">Relatório no WhatsApp</th><td><span class="y">SIM</span></td><td><span class="y">SIM</span>, PDF com até 6 capturas</td><td><span class="y">SIM</span>, PDF com até 6 capturas</td></tr>
+          <tr><th scope="row">Sua marca</th><td>Seu nome e sua logo no app</td><td>Nome e logo da oficina no crachá</td><td>Nome e logo da oficina no crachá</td></tr>
+          <tr><th scope="row">Aparelhos por assinatura</th><td>1</td><td>1</td><td>1</td></tr>
         </tbody>
       </table>
     </div>
@@ -756,26 +796,33 @@ footer .links a:hover{color:var(--ink)}
       <h2 id="h-como">Como começar</h2>
     </div>
     <div class="flow-tabs" role="tablist" aria-label="Escolha a versão">
-      <button role="tab" id="ft-tab" aria-controls="fp-tab" aria-selected="true">Tablet</button>
-      <button role="tab" id="ft-pc" aria-controls="fp-pc" aria-selected="false" tabindex="-1">PC</button>
+      <button role="tab" id="ft-tab" aria-controls="fp-tab" aria-selected="true">VTO2004</button>
+      <button role="tab" id="ft-pc" aria-controls="fp-pc" aria-selected="false" tabindex="-1">STO1004</button>
+      <button role="tab" id="ft-ato" aria-controls="fp-ato" aria-selected="false" tabindex="-1">ATO1104</button>
     </div>
     <div class="steps on" id="fp-tab" role="tabpanel" tabindex="0" aria-labelledby="ft-tab">
-      <div class="step"><span class="num">01</span><h3>Assine</h3><p>Assine a versão tablet por R$ 49,97/mês. Guarde o e-mail que você usou na compra.</p></div>
+      <div class="step"><span class="num">01</span><h3>Assine</h3><p>Assine a versão VTO2004 (tablet) por R$ 49,97/mês. Guarde o e-mail que você usou na compra.</p></div>
       <div class="step"><span class="num">02</span><h3>Instale</h3><p>No seu tablet Android, toque em “Baixar o aplicativo” e instale. Se aparecer um aviso do Android, toque em “Mais detalhes” e em “Instalar assim mesmo”.</p></div>
       <div class="step"><span class="num">03</span><h3>Ative</h3><p>Na primeira abertura, digite o e-mail da compra.</p></div>
       <div class="step"><span class="num">04</span><h3>Personalize</h3><p>Envie o seu nome e a sua logo. A gente monta o app com a sua identidade e manda no seu WhatsApp.</p></div>
     </div>
     <div class="steps" id="fp-pc" role="tabpanel" tabindex="0" aria-labelledby="ft-pc" hidden>
-      <div class="step"><span class="num">01</span><h3>Assine</h3><p>Assine a versão PC por R$ 49,97/mês. Guarde o e-mail que você usou na compra.</p></div>
+      <div class="step"><span class="num">01</span><h3>Assine</h3><p>Assine a versão STO1004 (PC) por R$ 49,97/mês. Guarde o e-mail que você usou na compra.</p></div>
       <div class="step"><span class="num">02</span><h3>Instale</h3><p>Baixe o instalador no computador com Windows 10 ou 11 e dê dois cliques. Não precisa ser administrador.</p></div>
       <div class="step"><span class="num">03</span><h3>Ative</h3><p>Digite o e-mail da compra. Se quiser, coloque o nome e a logo da oficina.</p></div>
       <div class="step"><span class="num">04</span><h3>Conecte</h3><p>Ligue o STO1004 no mesmo Wi-Fi do computador. O programa encontra o aparelho sozinho.</p></div>
+    </div>
+    <div class="steps" id="fp-ato" role="tabpanel" tabindex="0" aria-labelledby="ft-ato" hidden>
+      <div class="step"><span class="num">01</span><h3>Assine</h3><p>Assine a versão ATO1104 (PC) por R$ 49,97/mês. Guarde o e-mail que você usou na compra.</p></div>
+      <div class="step"><span class="num">02</span><h3>Instale</h3><p>Baixe o instalador no computador com Windows 10 ou 11 e dê dois cliques. Não precisa ser administrador.</p></div>
+      <div class="step"><span class="num">03</span><h3>Ative</h3><p>Digite o e-mail da compra. Se quiser, coloque o nome e a logo da oficina.</p></div>
+      <div class="step"><span class="num">04</span><h3>Conecte</h3><p>Ligue o hotspot móvel do Windows e conecte o ATO1104 nesse Wi-Fi. Deixe o hotspot ligado enquanto usa.</p></div>
     </div>
 
     <div class="smart reveal" id="smartscreen">
       <div>
         <h3>Apareceu uma tela azul no Windows?</h3>
-        <p>É normal na primeira instalação da versão PC. O Windows mostra esse aviso para programas que ainda não têm assinatura digital. Ele não indica vírus. Faça assim:</p>
+        <p>É normal na primeira instalação das versões PC. O Windows mostra esse aviso para programas que ainda não têm assinatura digital. Ele não indica vírus. Faça assim:</p>
         <ol>
           <li>Clique em <b>Mais informações</b>.</li>
           <li>Clique em <b>Executar assim mesmo</b>.</li>
@@ -831,12 +878,12 @@ footer .links a:hover{color:var(--ink)}
   <div class="wrap">
     <div class="head center reveal"><p class="eyebrow">Dúvidas</p><h2 id="h-faq">Perguntas frequentes</h2></div>
     <div class="faq">
-      <details><summary>A KillerScope vende o osciloscópio?</summary><div class="a"><p>Não. A KillerScope vende o software MOTOSCOPE V6. O osciloscópio Micsig (VTO2004 ou STO1004) você compra à parte.</p></div></details>
-      <details><summary>Funciona com outros osciloscópios?</summary><div class="a"><p>Hoje o MOTOSCOPE V6 é feito para o Micsig VTO2004 (versão tablet) e para o Micsig STO1004 (versão PC). Se você tem outro modelo, fale com a gente no WhatsApp antes de assinar.</p></div></details>
-      <details><summary>Tenho os dois aparelhos. Uma assinatura serve para os dois?</summary><div class="a"><p>Não. São dois produtos separados, cada um com a sua assinatura de R$ 49,97/mês, e cada assinatura funciona em 1 aparelho.</p></div></details>
+      <details><summary>A KillerScope vende o osciloscópio?</summary><div class="a"><p>Não. A KillerScope vende o software MOTOSCOPE V6. O osciloscópio Micsig (VTO2004, STO1004 ou ATO1104) você compra à parte.</p></div></details>
+      <details><summary>Funciona com outros osciloscópios?</summary><div class="a"><p>Hoje o MOTOSCOPE V6 é feito para o Micsig VTO2004 (tablet), o Micsig STO1004 (PC) e o Micsig ATO1104 (PC). Se você tem outro modelo, fale com a gente no WhatsApp antes de assinar.</p></div></details>
+      <details><summary>Tenho mais de um osciloscópio. Uma assinatura serve para todos?</summary><div class="a"><p>Não. São três produtos separados, cada um com a sua assinatura de R$ 49,97/mês, e cada assinatura funciona em 1 aparelho.</p></div></details>
       <details><summary>Tem fidelidade?</summary><div class="a"><p>Não. A assinatura é mensal e você pode cancelar quando quiser. Sem assinatura ativa, o programa deixa de abrir.</p></div></details>
       <details><summary>Como eu libero o programa depois de baixar?</summary><div class="a"><p>Na primeira abertura, no tablet ou no PC, digite o mesmo e-mail que você usou na compra. O programa só abre com uma assinatura ativa.</p></div></details>
-      <details><summary>O PC precisa de internet?</summary><div class="a"><p>Para ativar, sim. Depois, se a internet cair, o programa continua abrindo por até 3 dias desde a última conferência. Para conectar com o osciloscópio, o computador e o STO1004 precisam estar no mesmo Wi-Fi.</p></div></details>
+      <details><summary>O PC precisa de internet?</summary><div class="a"><p>Para ativar, sim. Depois, se a internet cair, o programa continua abrindo por até 3 dias desde a última conferência. O STO1004 conecta quando está no mesmo Wi-Fi do computador. O ATO1104 conecta no hotspot (Wi-Fi) do próprio computador.</p></div></details>
       <details><summary>O Windows mostrou um aviso azul. É vírus?</summary><div class="a"><p>Não. O aviso aparece porque o programa ainda não tem assinatura digital. Clique em “Mais informações” e depois em “Executar assim mesmo”. <a href="#smartscreen">Veja a imagem do passo a passo.</a></p></div></details>
       <details><summary>Troquei de computador ou de tablet. E agora?</summary><div class="a"><p>Fale com o suporte pelo WhatsApp para liberar o aparelho novo.</p></div></details>
       <details><summary>Onde ficam os relatórios no PC?</summary><div class="a"><p>Na pasta Documentos, em “relatorios motoscope v6”. Desinstalar o programa não apaga os relatórios nem os sinais salvos.</p></div></details>
@@ -853,6 +900,7 @@ footer .links a:hover{color:var(--ink)}
     <div class="ctas">
       <a class="btn btn-red" href="#vto">Versão tablet <small>VTO2004</small></a>
       <a class="btn btn-chrome" href="#sto">Versão PC <small>STO1004</small></a>
+      <a class="btn btn-chrome" href="#ato">Versão PC <small>ATO1104</small></a>
     </div>
   </div>
 </section>
@@ -861,7 +909,7 @@ footer .links a:hover{color:var(--ink)}
 <footer>
   <div class="wrap">
     <img src="assets/killerscope-logo.webp" alt="KillerScope" width="82" height="56" loading="lazy">
-    <div class="legal">KillerScope é uma marca da Moto &amp; School - Escola de Mecânica de Motos Ltda · CNPJ 27.520.916/0001-29<br>Rua Fernando Nunes Santana, 561 · CEP 89230-200 · Joinville (SC)<br>MOTOSCOPE V6 é compatível com Micsig VTO2004 e STO1004. Micsig é marca de seu respectivo fabricante; a KillerScope não vende osciloscópios.<br>© <span id="yr">2026</span> KillerScope. Todos os direitos reservados.</div>
+    <div class="legal">KillerScope é uma marca da Moto &amp; School - Escola de Mecânica de Motos Ltda · CNPJ 27.520.916/0001-29<br>Rua Fernando Nunes Santana, 561 · CEP 89230-200 · Joinville (SC)<br>MOTOSCOPE V6 é compatível com Micsig VTO2004, STO1004 e ATO1104. Micsig é marca de seu respectivo fabricante; a KillerScope não vende osciloscópios.<br>© <span id="yr">2026</span> KillerScope. Todos os direitos reservados.</div>
     <div class="links">
       <a href="#produtos">Produtos</a>
       <a href="https://motoeschool.com.br/" target="_blank" rel="noopener">Moto &amp; School</a>
